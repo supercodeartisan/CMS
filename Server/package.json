@@ -1,0 +1,33 @@
+{
+  "name": "cms-api-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "init-db": "node src/initDb.js",
+    "migrate": "node src/runMigrate.js",
+    "test-python-model": "node scripts/test-python-model.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "mersenne-twister": "^1.1.0",
+    "mysql2": "^3.11.0",
+    "python-shell": "^5.0.0",
+    "random-js": "^2.1.0",
+    "seedrandom": "^3.0.5"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.9.0"
+  }
+}

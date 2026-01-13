@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body, #root {
+  height: 100%;
+  overflow: hidden;
+  min-height: 0;
+}
+
+body, #root {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #eef4fa; /* subtle blue tint */
+  color: #0f172a; /* slate-900 */
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* Draw cinematic: gift box fall → impact → break → reveal winner */
+@keyframes giftFall {
+  0% {
+    transform: translateY(-120%) scale(0.7) rotate(-8deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(4%) scale(1) rotate(2deg);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(-2%) scale(1.02) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes boxShake {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+  15% { transform: translateY(0) scale(1.02) rotate(-3deg); }
+  30% { transform: translateY(0) scale(0.98) rotate(3deg); }
+  45% { transform: translateY(0) scale(1.01) rotate(-2deg); }
+  60% { transform: translateY(0) scale(0.99) rotate(2deg); }
+  75% { transform: translateY(0) scale(1) rotate(-1deg); }
+}
+
+@keyframes boxBreak {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@keyframes fragmentFly {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) var(--tx) var(--ty) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes revealWinner {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cloudFloat {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(8px) translateY(-4px); }
+}
+
+@keyframes winners-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Winner card: glitter, entrance, glow */
+@keyframes winner-card-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: var(--op, 0.5); transform: scale(1.3); }
+}
+@keyframes winner-card-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes winner-card-glow {
+  0%, 100% { box-shadow: 0 0 16px rgba(212,175,55,0.28); }
+  50% { box-shadow: 0 0 30px rgba(212,175,55,0.55); }
+}
+.winner-card { animation: winner-card-in 0.65s cubic-bezier(0.22,1,0.36,1) both; }
+.winner-crown-glow { animation: winner-card-glow 2.8s ease-in-out infinite; }
+.winner-view-btn {
+  transition: opacity 0.15s, transform 0.15s;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: flex !important;
+}
+.winner-view-btn:hover {
+  opacity: 0.85 !important;
+  transform: translateY(-1px);
+}
+
+/* Utility classes for draw cinematic */
+.animate-draw-fall {
+  animation: giftFall 0.9s ease-in-out forwards;
+}
+.animate-draw-shake {
+  animation: boxShake 0.5s ease-in-out forwards;
+}
+.animate-draw-break {
+  animation: boxBreak 0.5s ease-out forwards;
+}
+.animate-draw-reveal {
+  animation: revealWinner 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes spread-from-center {
+  0% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-spread-from-center {
+  animation: spread-from-center 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-cloud {
+  animation: cloudFloat 6s ease-in-out infinite;
+}
+
+/* Draw button: golden highlight + "click me" pulse */
+@keyframes draw-button-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 2px #f5c518, 0 0 12px rgba(245, 197, 24, 0.4);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 2px #f5c518, 0 0 20px rgba(245, 197, 24, 0.7);
+  }
+}
+
+.draw-button-highlight {
+  position: relative;
+  border-radius: 0.5rem;
+  padding: 2px;
+  background: linear-gradient(135deg, #f5c518, #d4af37);
+}
+
+.draw-button-highlight.draw-button-highlight--animate {
+  animation: draw-button-pulse 1.8s ease-in-out infinite;
+}
+
+.draw-button-highlight .draw-button-inner {
+  border-radius: calc(0.5rem - 2px);
+}
+
+/* Admin events card view: DataTable body as 3-column grid */
+.events-admin-card-table table tbody {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+.events-admin-card-table table tbody tr {
+  display: contents;
+}
+.events-admin-card-table table tbody td {
+  min-width: 0;
+}
+
+/* Scrollbars - light theme */
+.entriesScroll {
+  scrollbar-width: auto;
+  scrollbar-color: #94a3b8 #e2e8f0;
+}
+
+.entriesScroll::-webkit-scrollbar {
+  width: 12px;
+}
+
+.entriesScroll::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+.entriesScroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.entriesScroll::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Hide main content scrollbar (scroll still works) */
+.mainScrollHide {
+  scrollbar-width: none;
+}
+.mainScrollHide::-webkit-scrollbar {
+  display: none;
+}

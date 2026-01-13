@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap');
+
+.crown-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+}
+
+.crown-loader-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crown-loader.crown-loader-small .crown-loader-container {
+  width: 52px;
+  height: 52px;
+}
+
+.crown-loader-ring-outer {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 70%;
+  border: 2px solid transparent;
+  border-top-color: #f5c518;
+  border-right-color: #f5c518;
+  animation: crown-loader-spin 1.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+
+.crown-loader-small .crown-loader-ring-outer {
+  width: 52px;
+  height: 52px;
+  border-width: 1.3px;
+}
+
+.crown-loader-ring-mid {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-bottom-color: #d4a017;
+  border-left-color: #d4a017;
+  animation: crown-loader-spin-reverse 2.2s linear infinite;
+  opacity: 0.7;
+}
+
+.crown-loader-small .crown-loader-ring-mid {
+  width: 42px;
+  height: 42px;
+}
+
+.crown-loader-crown-wrap {
+  position: relative;
+  z-index: 10;
+  animation: crown-loader-pulse-crown 1.8s ease-in-out infinite;
+}
+
+
+.crown-loader-orbit {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  animation: crown-loader-spin 3s linear infinite;
+}
+
+.crown-loader-small .crown-loader-orbit {
+  width: 52px;
+  height: 52px;
+}
+
+.crown-loader-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5c518;
+  top: -2.5px;
+  left: calc(50% - 2.5px);
+  box-shadow: 0 0 6px #f5c518;
+}
+
+.crown-loader-small .crown-loader-dot {
+  width: 3px;
+  height: 3px;
+  top: -1.5px;
+  left: calc(50% - 1.5px);
+}
+
+.crown-loader-orbit-2 {
+  animation: crown-loader-spin-reverse 4s linear infinite;
+  width: 64px;
+  height: 64px;
+  top: 8px;
+  left: 8px;
+}
+
+.crown-loader-small .crown-loader-orbit-2 {
+  width: 42px;
+  height: 42px;
+  top: 5px;
+  left: 5px;
+}
+
+.crown-loader-orbit-2 .crown-loader-dot {
+  background: #d4a017;
+  width: 3.5px;
+  height: 3.5px;
+  box-shadow: 0 0 4px #d4a017;
+}
+
+.crown-loader-small .crown-loader-orbit-2 .crown-loader-dot {
+  width: 2.5px;
+  height: 2.5px;
+}
+
+@keyframes crown-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes crown-loader-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes crown-loader-pulse-crown {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(245,197,24,0.5)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 14px rgba(245,197,24,0.9)); }
+}
+
+.crown-loader-text {
+  margin-top: 28px;
+  color: #a88a20;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  animation: crown-loader-fade-text 1.8s ease-in-out infinite;
+}
+
+.crown-loader-small .crown-loader-text {
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+}
+
+.crown-loader-text.crown-loader-text-light {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes crown-loader-fade-text {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.crown-loader-dots::after {
+  content: '';
+  animation: crown-loader-dots 1.8s steps(4, end) infinite;
+}
+
+@keyframes crown-loader-dots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+}
+
+/* First-page full-screen loader (out of main UI) */
+.crown-loader-first-page {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #1e293b 0%, #312e81 50%, #1e1b4b 100%);
+}
+
+.crown-loader-first-page .crown-loader {
+  min-height: auto;
+}
+
+/* Global overlay: top-level, full screen, transparent (over entire app) */
+.crown-loader-global-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.crown-loader-global-overlay .crown-loader {
+  min-height: auto;
+}

@@ -1,0 +1,74 @@
+.winners-swiper-wrapper {
+  position: relative;
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+.winners-swiper-wrapper .winners-swiper {
+  padding-bottom: 2rem;
+}
+
+.winners-swiper-wrapper .winners-swiper .swiper-slide {
+  height: 220px;
+}
+
+.winners-swiper-wrapper .winners-swiper .swiper-pagination-bullet {
+  background: #0d9488;
+  opacity: 0.4;
+}
+
+.winners-swiper-wrapper .winners-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #0d9488;
+}
+
+.winners-swiper-arrow {
+  position: absolute;
+  /* Align with center of cards only (slide area), not pagination */
+  top: calc((100% - 2rem) / 2);
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #2C8FF4;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.winners-swiper-arrow:hover {
+  color: #2388e0;
+}
+
+.winners-swiper-arrow:active {
+  transform: translateY(-50%) scale(0.88);
+}
+
+.winners-swiper-arrow:focus {
+  outline: none;
+}
+
+.winners-swiper-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.winners-swiper-arrow:disabled:hover {
+  color: #2C8FF4;
+}
+
+.winners-swiper-arrow:disabled:active {
+  transform: translateY(-50%);
+}
+
+.winners-swiper-arrow-prev {
+  left: 0;
+}
+
+.winners-swiper-arrow-next {
+  right: 0;
+}

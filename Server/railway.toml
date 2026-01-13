@@ -1,0 +1,16 @@
+# Railway config for CMS API Server
+# In Railway dashboard: set Root Directory to "Server" for this service
+#
+# To force a clean Docker build (no cache): in the dashboard add variable
+#   NO_CACHE=1
+# then deploy once; remove the variable afterward so future deploys use cache again.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Run DB migrations before starting the app (runs in same image)
+releaseCommand = "node src/runMigrate.js"
+startCommand = "node src/index.js"
+healthcheckPath = "/health"

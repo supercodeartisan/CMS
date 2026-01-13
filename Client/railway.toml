@@ -1,0 +1,9 @@
+# Railway config for frontend (set Root Directory to "Client" in dashboard)
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Optional: override if you prefer; otherwise Dockerfile CMD is used
+# startCommand = "serve -s dist -l $PORT"
